@@ -20,3 +20,27 @@ A classe abstrata `Animal` define comportamentos comuns. As classes `Cachorro` e
 Pré-requisito: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 Na pasta raiz do repositório, execute:
+
+
+
+## English
+
+This repository was created to study and practice C# concepts, with AI tools used as learning aids.
+
+Currently, the project is a .NET 10 console application demonstrating:
+
+- Abstract classes;
+- Inheritance;
+- Polymorphism;
+- Abstract and virtual methods.
+
+The abstract `Animal` class defines shared behavior. The `Cachorro` and `Gato` classes demonstrate specific implementations of that behavior.
+
+> AI is used as a learning aid. It is not integrated into the application.
+
+### How to run
+
+Prerequisite: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+From the repository root, run:
+
