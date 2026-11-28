@@ -1,0 +1,178 @@
+# Classes Abstratas em C# | Abstract Classes in C#
+
+## Português (Brasil)
+
+Este projeto de console demonstra **classes abstratas**, **herança** e **polimorfismo** em C#. O exemplo utiliza uma classe base chamada `Animal` e duas classes derivadas: `Cachorro` e `Gato`.
+
+### Estrutura do exemplo
+
+- `Animal` é a classe abstrata que define o comportamento comum.
+- `Cachorro` e `Gato` herdam de `Animal`.
+- Cada classe derivada implementa seu próprio som.
+- `Program` cria os objetos e chama seus métodos usando referências do tipo `Animal`.
+
+### Como funciona
+
+#### 1. Classe abstrata `Animal`
+
+Uma classe abstrata funciona como uma base para outras classes. Ela **não pode ser instanciada diretamente**:
+
+~~~csharp
+// Não é permitido:
+Animal animal = new Animal("Nome");
+~~~
+
+A classe `Animal` contém:
+
+- `Name`: propriedade preenchida no construtor e disponível somente para leitura.
+- `Animal(string name)`: construtor `protected`, acessível pela classe e por suas classes derivadas.
+- `MakeSound()`: método abstrato, sem implementação. As classes derivadas concretas precisam implementá-lo.
+- `Apresentar()`: método virtual com uma implementação padrão, que as classes derivadas podem sobrescrever se necessário.
+
+#### 2. Herança e chamada ao construtor base
+
+`Cachorro` e `Gato` herdam de `Animal`. Seus construtores usam `: base(name)` para passar o nome ao construtor da classe base.
+
+~~~csharp
+public Cachorro(string name) : base(name)
+{
+}
+~~~
+
+Assim, a lógica de armazenar o nome fica centralizada em `Animal`, em vez de ser repetida nas classes derivadas.
+
+#### 3. Implementação do método abstrato
+
+Cada classe derivada fornece sua própria implementação de `MakeSound()`:
+
+~~~csharp
+public override void MakeSound()
+{
+    Console.WriteLine("Au au!");
+}
+~~~
+
+`Gato` também sobrescreve o método, mas exibe `"Miau!"`. A palavra-chave `override` indica que a classe está implementando ou substituindo um método definido na classe base.
+
+#### 4. Polimorfismo
+
+No `Program`, as variáveis são declaradas como `Animal`, mas recebem objetos de classes derivadas:
+
+~~~csharp
+Animal cachorro = new Cachorro("Rex");
+Animal gato = new Gato("Mimi");
+~~~
+
+Ao chamar `MakeSound()`, o C# executa a implementação correspondente ao tipo real do objeto: `Cachorro` ou `Gato`. Esse comportamento é chamado de **polimorfismo**.
+
+`Apresentar()` não precisa ser implementado em cada classe: como é virtual e possui uma implementação na classe base, ambas herdam o comportamento padrão.
+
+#### 5. O modificador `sealed`
+
+`Cachorro` e `Gato` são declaradas com `sealed`. Isso impede que outras classes herdem delas. O modificador não impede que sejam instanciadas ou usadas como objetos.
+
+### Saída esperada
+
+~~~text
+Este animal se chama Rex
+Au au!
+Este animal se chama Mimi
+Miau!
+~~~
+
+### Quando usar uma classe abstrata
+
+Use uma classe abstrata quando várias classes relacionadas compartilham dados ou comportamentos e, ao mesmo tempo, algumas operações precisam ter implementações específicas em cada classe derivada.
+
+Uma interface pode ser mais apropriada quando o objetivo principal é definir um contrato que tipos diferentes possam implementar, sem exigir que compartilhem uma classe base.
+
+### Executar o projeto
+
+Pré-requisito: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+Na pasta do projeto, execute:
+
+~~~sh
+dotnet run
+~~~
+
+A partir da raiz da solução, execute:
+
+~~~sh
+dotnet run --project ConsoleApp1/ConsoleApp1.csproj
+~~~
+
+---
+
+## English
+
+This console project demonstrates **abstract classes**, **inheritance**, and **polymorphism** in C#. The example uses an abstract base class named `Animal` and two derived classes: `Cachorro` (dog) and `Gato` (cat).
+
+### Example structure
+
+- `Animal` is the abstract base class that defines shared behavior.
+- `Cachorro` and `Gato` inherit from `Animal`.
+- Each derived class provides its own sound implementation.
+- `Program` creates the objects and calls their methods through `Animal` references.
+
+### How it works
+
+#### 1. The abstract `Animal` class
+
+An abstract class provides a base for other classes. It **cannot be instantiated directly**.
+
+`Animal` contains:
+
+- `Name`: a property set by the constructor and exposed as read-only.
+- `Animal(string name)`: a `protected` constructor that can be called by the class and its derived classes.
+- `MakeSound()`: an abstract method with no implementation. Concrete derived classes must implement it.
+- `Apresentar()`: a virtual method with a default implementation that derived classes may override.
+
+#### 2. Inheritance and the base constructor
+
+`Cachorro` and `Gato` inherit from `Animal`. Their constructors use `: base(name)` to pass the name to the base-class constructor.
+
+This keeps the shared name-initialization logic in `Animal` instead of duplicating it in each derived class.
+
+#### 3. Implementing the abstract method
+
+Each derived class provides its own implementation of `MakeSound()`. `Cachorro` prints `"Au au!"`, while `Gato` prints `"Miau!"`. The `override` keyword indicates that a method from the base class is being implemented or replaced.
+
+#### 4. Polymorphism
+
+In `Program`, the variables are declared as `Animal` but hold objects created from derived classes:
+
+~~~csharp
+Animal cachorro = new Cachorro("Rex");
+Animal gato = new Gato("Mimi");
+~~~
+
+When `MakeSound()` is called, C# runs the implementation that matches the object's actual type: `Cachorro` or `Gato`. This behavior is called **polymorphism**.
+
+`Apresentar()` does not need to be implemented in each class. Since it is virtual and already implemented in the base class, both classes inherit its default behavior.
+
+#### 5. The `sealed` modifier
+
+`Cachorro` and `Gato` are declared as `sealed`, which prevents other classes from inheriting from them. It does not prevent them from being instantiated or used as objects.
+
+### When to use an abstract class
+
+Use an abstract class when related classes share data or behavior, while some operations need class-specific implementations.
+
+An interface may be more appropriate when the main goal is to define a contract that different types can implement without requiring them to share a base class.
+
+### Run the project
+
+Prerequisite: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+From the project directory, run:
+
+~~~sh
+dotnet run
+~~~
+
+From the solution root, run:
+
+~~~sh
+dotnet run --project ConsoleApp1/ConsoleApp1.csproj
+~~~
